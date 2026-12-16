@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { KeycloakService } from 'keycloak-angular';
+import Keycloak from 'keycloak-js';
 
 @Component({
   imports: [RouterOutlet],
@@ -9,7 +9,7 @@ import { KeycloakService } from 'keycloak-angular';
   templateUrl: './app.html',
 })
 export class App {
-  private readonly keycloak = inject(KeycloakService);
+  private readonly keycloak = inject(Keycloak);
   protected readonly title = signal('ariadne-frontend');
   protected readonly authenticated = signal(false);
 
@@ -20,13 +20,11 @@ export class App {
   private async initializeKeycloak(): Promise<void> {
     try {
       await this.keycloak.init({
-        initOptions: {
-          onLoad: 'check-sso',
-          checkLoginIframe: false,
-          pkceMethod: 'S256',
-        },
+        onLoad: 'check-sso',
+        checkLoginIframe: false,
+        pkceMethod: 'S256',
       });
-      this.authenticated.set(this.keycloak.isLoggedIn());
+      this.authenticated.set(this.keycloak.authenticated ?? false);
     } catch (error) {
       console.error('Keycloak initialization failed', error);
     }
@@ -37,6 +35,6 @@ export class App {
   }
 
   protected logout(): void {
-    this.keycloak.logout(window.location.origin);
+    this.keycloak.logout({ redirectUri: window.location.origin });
   }
 }
