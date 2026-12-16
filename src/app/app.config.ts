@@ -28,7 +28,7 @@ export const appConfig: ApplicationConfig = {
       config: {
         url: 'http://localhost:18082',
         realm: 'ariadne',
-        clientId: 'ariadne-api',
+        clientId: 'ariadne-web',
       },
       initOptions: {
         onLoad: 'login-required',
