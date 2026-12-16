@@ -30,11 +30,6 @@ export const appConfig: ApplicationConfig = {
         realm: 'ariadne',
         clientId: 'ariadne-web',
       },
-      initOptions: {
-        onLoad: 'check-sso',
-        checkLoginIframe: false,
-        pkceMethod: 'S256',
-      },
     }),
   ]
 };
