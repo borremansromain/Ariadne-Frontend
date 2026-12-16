@@ -20,7 +20,7 @@ export class App {
   private async initializeKeycloak(): Promise<void> {
     try {
       await this.keycloak.init({
-        onLoad: 'check-sso',
+        onLoad: 'login-required',
         checkLoginIframe: false,
         pkceMethod: 'S256',
       });
