@@ -11,24 +11,7 @@ import Keycloak from 'keycloak-js';
 export class App {
   private readonly keycloak = inject(Keycloak);
   protected readonly title = signal('ariadne-frontend');
-  protected readonly authenticated = signal(false);
-
-  constructor() {
-    void this.initializeKeycloak();
-  }
-
-  private async initializeKeycloak(): Promise<void> {
-    try {
-      await this.keycloak.init({
-        onLoad: 'login-required',
-        checkLoginIframe: false,
-        pkceMethod: 'S256',
-      });
-      this.authenticated.set(this.keycloak.authenticated ?? false);
-    } catch (error) {
-      console.error('Keycloak initialization failed', error);
-    }
-  }
+  protected readonly authenticated = signal(this.keycloak.authenticated ?? false);
 
   protected login(): void {
     this.keycloak.login();
