@@ -346,7 +346,11 @@
     <p class="eyebrow">Ariadne</p>
     <h1>Project workspace</h1>
   </div>
-  <button type="button" (click)="logout()">Se déconnecter</button>
+  @if (authenticated()) {
+    <button type="button" (click)="logout()">Se déconnecter</button>
+  } @else {
+    <button type="button" (click)="login()">Se connecter</button>
+  }
 </header>
 
 <main class="app-content">
