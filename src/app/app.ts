@@ -11,7 +11,26 @@ import { KeycloakService } from 'keycloak-angular';
 export class App {
   private readonly keycloak = inject(KeycloakService);
   protected readonly title = signal('ariadne-frontend');
-  protected readonly authenticated = signal(this.keycloak.isLoggedIn());
+  protected readonly authenticated = signal(false);
+
+  constructor() {
+    void this.initializeKeycloak();
+  }
+
+  private async initializeKeycloak(): Promise<void> {
+    try {
+      await this.keycloak.init({
+        initOptions: {
+          onLoad: 'check-sso',
+          checkLoginIframe: false,
+          pkceMethod: 'S256',
+        },
+      });
+      this.authenticated.set(this.keycloak.isLoggedIn());
+    } catch (error) {
+      console.error('Keycloak initialization failed', error);
+    }
+  }
 
   protected login(): void {
     this.keycloak.login();
